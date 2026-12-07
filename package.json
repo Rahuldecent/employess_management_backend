@@ -9,7 +9,8 @@
     "test": "jest",
     "db:migrate": "ts-node scripts/db.ts migrate",
     "db:seed": "ts-node scripts/db.ts seed",
-    "db:reset": "ts-node scripts/db.ts reset"
+    "db:reset": "ts-node scripts/db.ts reset",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
