@@ -7,10 +7,25 @@ on:
     branches: [main]
 
 jobs:
+ 
+  deploy:
+    needs: ci
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render deployment
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error --request POST "$DEPLOY_HOOK"
+
   ci:
     runs-on: ubuntu-latest
 
     steps:
+       
       - name: Checkout code
         uses: actions/checkout@v4
 
