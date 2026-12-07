@@ -52,6 +52,12 @@ app.get('/health', (_req, res) => {
     res.json({ status: 'ok', uptime: process.uptime() })
 })
 
+
+app.get("/version", (req, res) => {
+  res.json({
+    version: "1.0.1"
+  });
+});
 // ── API routes ────────────────────────────────────────────
 app.use('/auth', authRouter);
 
